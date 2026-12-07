@@ -93,7 +93,7 @@ export function ExportScreen({ profile, onBackToReview }: ExportScreenProps) {
       <div className="export-actions-card">
         <button
           type="button"
-          className="btn btn-whatsapp btn-lg"
+          className="btn btn-share btn-lg"
           disabled={busyMode !== null}
           onClick={() => handleAction('share')}
         >
@@ -102,7 +102,7 @@ export function ExportScreen({ profile, onBackToReview }: ExportScreenProps) {
           ) : (
             <Share2 size={22} aria-hidden="true" />
           )}
-          <span>{busyMode === 'share' ? HE.export.generating : HE.export.shareWhatsApp}</span>
+          <span>{busyMode === 'share' ? HE.export.generating : HE.export.sharePdf}</span>
         </button>
 
         <div className="export-secondary-actions">

@@ -270,13 +270,13 @@
   background: var(--accent-hover);
 }
 
-.btn-whatsapp {
-  background: var(--whatsapp);
+.btn-share {
+  background: var(--share);
   color: #ffffff;
 }
 
-.btn-whatsapp:hover:not(:disabled) {
-  background: var(--whatsapp-hover);
+.btn-share:hover:not(:disabled) {
+  background: var(--share-hover);
 }
 
 .btn-secondary {
