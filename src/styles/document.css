@@ -1,0 +1,370 @@
+/* Offscreen A4 staging containers */
+.pdf-measure-stage {
+  position: fixed;
+  inset-inline-start: -99999px;
+  inset-block-start: 0;
+  width: 794px;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: -1;
+}
+
+.pdf-capture-host {
+  position: fixed;
+  inset-inline-start: -99999px;
+  inset-block-start: 0;
+  width: 794px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pdf-pages-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 794px;
+}
+
+/* Strict A4 sheet at 96dpi: 794px x 1123px */
+.pdf-page {
+  width: 794px;
+  height: 1123px;
+  background: #ffffff;
+  color: #111827;
+  font-family: var(--font-sans);
+  direction: rtl;
+  padding: 34px 36px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.pdf-page-measure {
+  height: auto;
+  overflow: visible;
+}
+
+.pdf-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pdf-top-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header */
+.pdf-doc-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block-end: 12px;
+  border-block-end: 3px solid #0f6b66;
+}
+
+.pdf-doc-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f6b66;
+  letter-spacing: 0.02em;
+}
+
+.pdf-patient-name {
+  margin: 2px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #111827;
+}
+
+.pdf-doc-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.pdf-doc-date strong {
+  font-size: 15px;
+  color: #111827;
+}
+
+.pdf-continuation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 8px;
+  border-block-end: 2px solid #0f6b66;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Identity + Emergency Contacts grid */
+.pdf-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pdf-info-box {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafafa;
+}
+
+.pdf-emergency-box {
+  background: #f3f9f8;
+  border-color: #99d0ca;
+}
+
+.pdf-box-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f6b66;
+}
+
+.pdf-kv-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.pdf-kv {
+  display: flex;
+  gap: 6px;
+}
+
+.pdf-k {
+  font-weight: 700;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.pdf-v {
+  color: #111827;
+}
+
+.pdf-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdf-contact-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.pdf-contact-phone {
+  font-weight: 700;
+  color: #0f6b66;
+  white-space: nowrap;
+}
+
+/* Safety & Critical Alerts Banner */
+.pdf-safety-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pdf-safety-box {
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 2px solid #d1d5db;
+}
+
+.pdf-safety-danger {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.pdf-safety-warning {
+  background: #fff7ed;
+  border-color: #ea580c;
+  color: #9a3412;
+}
+
+.pdf-safety-safe {
+  background: #f0fdf4;
+  border-color: #16a34a;
+  color: #166534;
+}
+
+.pdf-safety-neutral {
+  background: #f9fafb;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.pdf-safety-label {
+  font-size: 12px;
+  font-weight: 700;
+  margin-block-end: 3px;
+  text-transform: none;
+}
+
+.pdf-safety-value {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Body sections */
+.pdf-section {
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  padding: 10px 13px;
+  background: #ffffff;
+}
+
+.pdf-section-title {
+  margin: 0 0 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f6b66;
+  padding-block-end: 4px;
+  border-block-end: 1px solid #e5e7eb;
+}
+
+.pdf-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.pdf-inline-field {
+  overflow-wrap: break-word;
+}
+
+.pdf-empty-text {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Medications table */
+.pdf-meds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.pdf-meds-table th {
+  text-align: start;
+  padding: 6px 8px;
+  background: #f3f7f7;
+  color: #0f6b66;
+  font-weight: 700;
+  border-block-end: 1.5px solid #99d0ca;
+}
+
+.pdf-meds-table td {
+  padding: 6px 8px;
+  border-block-end: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.pdf-meds-table tr:last-child td {
+  border-block-end: none;
+}
+
+.pdf-med-name {
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Page footer */
+.pdf-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid #e5e7eb;
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.pdf-page-num {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Native browser printing (@media print) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .app-topbar,
+  .app-footer,
+  .export-header,
+  .export-actions-card,
+  .preview-section,
+  .backup-card,
+  .export-screen > .btn-ghost,
+  .pdf-measure-stage {
+    display: none !important;
+  }
+
+  .app-viewport,
+  .app-shell,
+  .app-main {
+    display: block !important;
+    max-inline-size: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .pdf-capture-host {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    visibility: visible !important;
+    z-index: auto !important;
+  }
+
+  .pdf-pages-stack {
+    gap: 0 !important;
+    width: auto !important;
+  }
+
+  .pdf-page {
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .pdf-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

@@ -1,0 +1,15 @@
+# Dependencies & builds
+node_modules/
+dist/
+.vite/
+.cache/
+.firebase/
+*.tgz
+*.log
+
+# Temporary / scratch / local agent config
+.agents/
+scripts/scratch/
+.DS_Store
+.env.local
+.env.*.local
