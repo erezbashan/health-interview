@@ -339,5 +339,7 @@ export const HE = {
     fieldInsurance: 'ביטוח רפואי',
     fieldPoa: 'ייפוי כוח מתמשך',
     footerDisclaimer: 'מסמך זה הופק עצמאית למטרות מידע וחירום ואינו מהווה רשומה רפואית רשמית או תחליף לייעוץ רפואי.',
+    footerCreatedWith: 'נוצר באמצעות',
+    footerQrHint: 'סרקו ליצירת סיכום משלכם',
   },
 } as const;

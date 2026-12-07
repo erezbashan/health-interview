@@ -1,4 +1,6 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import QRCode from 'qrcode';
+import { SITE_DISPLAY_URL, SITE_PUBLIC_URL } from '../config/site';
 import { HE } from '../i18n/he';
 import type { HealthProfile } from '../types/healthData';
 import {
@@ -25,11 +27,12 @@ interface SummaryDocumentProps {
 
 type SectionId = 'conditions' | 'medications' | 'daily' | 'extras';
 
-// A4 at 96dpi = 794 x 1123px. Leave safe vertical budget for Page 1 & Page 2 footers.
-const PAGE_CONTENT_MAX_HEIGHT = 1040;
+// A4 at 96dpi = 794 x 1123px. Leave safe vertical budget for Page 1 & Page 2 footers with QR.
+const PAGE_CONTENT_MAX_HEIGHT = 1005;
 
 export function SummaryDocument({ profile, pagesContainerRef }: SummaryDocumentProps) {
   const measureRef = useRef<HTMLDivElement>(null);
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [page1Sections, setPage1Sections] = useState<SectionId[]>([
     'conditions',
     'medications',
@@ -37,6 +40,28 @@ export function SummaryDocument({ profile, pagesContainerRef }: SummaryDocumentP
     'extras',
   ]);
   const [page2Sections, setPage2Sections] = useState<SectionId[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    QRCode.toDataURL(SITE_PUBLIC_URL, {
+      width: 140,
+      margin: 1,
+      errorCorrectionLevel: 'M',
+      color: {
+        dark: '#0f3d3a',
+        light: '#ffffff',
+      },
+    })
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
+      .catch(() => {
+        // Fallback: text URL still renders in footer
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const dateText = useMemo(() => formatHebrewDate(), []);
   const age = estimateAgeFromBirthYear(profile.birthYear);
@@ -300,6 +325,33 @@ export function SummaryDocument({ profile, pagesContainerRef }: SummaryDocumentP
 
   const totalPages = page2Sections.length > 0 ? 2 : 1;
 
+  const renderPageFooter = (pageNum: number) => (
+    <footer className="pdf-page-footer">
+      <div className="pdf-footer-meta">
+        <div className="pdf-footer-attribution">
+          <span>{HE.pdf.footerCreatedWith} </span>
+          <strong dir="ltr">{SITE_DISPLAY_URL}</strong>
+          <span className="pdf-footer-sep"> • </span>
+          <span>{HE.pdf.footerQrHint}</span>
+        </div>
+        <div className="pdf-footer-disclaimer">{HE.pdf.footerDisclaimer}</div>
+      </div>
+
+      <div className="pdf-footer-end">
+        <span className="pdf-page-num">{HE.pdf.pageOf(pageNum, totalPages)}</span>
+        {qrDataUrl && (
+          <img
+            src={qrDataUrl}
+            alt={`קוד QR לאתר ${SITE_DISPLAY_URL}`}
+            className="pdf-footer-qr"
+            width={48}
+            height={48}
+          />
+        )}
+      </div>
+    </footer>
+  );
+
   return (
     <>
       {/* Hidden offscreen A4 measurement clone for clean block pagination */}
@@ -317,10 +369,7 @@ export function SummaryDocument({ profile, pagesContainerRef }: SummaryDocumentP
             {renderTopBlock()}
             {page1Sections.map((sec) => renderSection(sec))}
           </div>
-          <footer className="pdf-page-footer">
-            <span>{HE.pdf.footerDisclaimer}</span>
-            <span className="pdf-page-num">{HE.pdf.pageOf(1, totalPages)}</span>
-          </footer>
+          {renderPageFooter(1)}
         </div>
 
         {page2Sections.length > 0 && (
@@ -334,10 +383,7 @@ export function SummaryDocument({ profile, pagesContainerRef }: SummaryDocumentP
               </header>
               {page2Sections.map((sec) => renderSection(sec))}
             </div>
-            <footer className="pdf-page-footer">
-              <span>{HE.pdf.footerDisclaimer}</span>
-              <span className="pdf-page-num">{HE.pdf.pageOf(2, totalPages)}</span>
-            </footer>
+            {renderPageFooter(2)}
           </div>
         )}
       </div>

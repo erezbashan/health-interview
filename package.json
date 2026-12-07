@@ -1,23 +1,26 @@
 {
   "name": "health-interview",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "deploy": "npm run build && npx -y firebase-tools@latest deploy --only hosting"
   },
   "dependencies": {
     "@fontsource/heebo": "^5.2.5",
     "jspdf": "^2.5.2",
     "lucide-react": "^0.511.0",
     "modern-screenshot": "^4.6.0",
+    "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
